@@ -1,0 +1,57 @@
+{
+  "business": {
+    "name": "Barbearia Navalha Fina",
+    "tagline": "Agendamento rápido • Sem fila de espera",
+    "whatsapp": "5511999999999",
+    "currency": "R$",
+    "address": "Rua das Flores, 240 — Centro",
+    "primaryColor": "#d97706",
+    "accentColor": "#111827"
+  },
+  "professionals": [
+    "Sem preferência",
+    "Lucas",
+    "Matheus",
+    "Rafael"
+  ],
+  "timeSlots": [
+    "09:00", "09:45", "10:30", "11:15",
+    "13:30", "14:15", "15:00", "15:45",
+    "16:30", "17:15", "18:00", "18:45"
+  ],
+  "services": [
+    {
+      "id": "corte-degrade",
+      "name": "Corte Degradê / Social",
+      "description": "Corte na máquina e tesoura com acabamento na navalha.",
+      "durationMin": 40,
+      "price": 45.00,
+      "emoji": "💈"
+    },
+    {
+      "id": "barba-terapia",
+      "name": "Barba Completa + Toalha Quente",
+      "description": "Alinhamento, navalha, toalha quente e óleo hidratante.",
+      "durationMin": 30,
+      "price": 35.00,
+      "emoji": "🪒"
+    },
+    {
+      "id": "combo-corte-barba",
+      "name": "Combo Corte + Barba",
+      "description": "Pacote completo com desconto especial.",
+      "durationMin": 60,
+      "price": 70.00,
+      "badge": "Mais escolhido",
+      "emoji": "✂️"
+    },
+    {
+      "id": "sobrancelha",
+      "name": "Design de Sobrancelha",
+      "description": "Limpeza e alinhamento na navalha.",
+      "durationMin": 15,
+      "price": 15.00,
+      "emoji": "✨"
+    }
+  ]
+}

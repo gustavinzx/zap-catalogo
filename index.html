@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cardápio Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div class="hero-cover">
+      <div class="hero-cover__overlay"></div>
+    </div>
+
+    <header class="store-card">
+      <div class="store-card__top">
+        <div class="store-avatar" aria-hidden="true">🔥</div>
+        <div class="store-card__title">
+          <div class="store-card__name-row">
+            <h1 id="store-name">Carregando...</h1>
+            <span id="store-status" class="status-badge">
+              <span class="status-dot"></span>
+              <span id="store-status-text">Aberto</span>
+            </span>
+          </div>
+          <p id="store-tagline" class="store-tagline"></p>
+        </div>
+      </div>
+
+      <div class="store-meta">
+        <span class="meta-pill" id="store-time">⏱️ --</span>
+        <span class="meta-pill" id="store-min">🛒 Mín: --</span>
+        <span class="meta-pill" id="store-fee">🛵 Entrega: --</span>
+      </div>
+    </header>
+
+    <div class="sticky-controls">
+      <div class="search-bar">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Buscar lanche, combo, bebida..."
+          aria-label="Buscar item no cardápio"
+        />
+      </div>
+
+      <nav id="category-tabs" class="category-tabs" aria-label="Categorias"></nav>
+    </div>
+
+    <main id="product-list" class="product-list"></main>
+  </div>
+
+  <!-- Barra flutuante do carrinho -->
+  <div id="cart-bar" class="cart-bar hidden">
+    <button id="open-cart-btn" class="cart-bar__btn" type="button">
+      <span class="cart-bar__left">
+        <span class="cart-bag" aria-hidden="true">🛍️</span>
+        <span id="cart-count" class="cart-badge">0</span>
+        <span class="cart-label">Ver sacola</span>
+      </span>
+      <strong id="cart-total-preview">R$ 0,00</strong>
+    </button>
+  </div>
+
+  <!-- Modal do Carrinho / Checkout -->
+  <div id="cart-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal__backdrop" id="close-modal-backdrop"></div>
+    <div class="modal__sheet">
+      <div class="modal__grabber"></div>
+      <div class="modal__header">
+        <h2 id="modal-title">Sua Sacola</h2>
+        <div class="modal__actions">
+          <button id="clear-cart-btn" class="clear-cart-btn" type="button">Limpar</button>
+          <button id="close-cart-btn" class="icon-btn" type="button" aria-label="Fechar">✕</button>
+        </div>
+      </div>
+
+      <div id="cart-items" class="cart-items"></div>
+
+      <form id="checkout-form" class="checkout-form">
+        <div class="form-group">
+          <label for="customer-name">Seu nome *</label>
+          <input id="customer-name" type="text" required placeholder="Ex.: João Silva" />
+        </div>
+
+        <div class="form-group">
+          <label>Como quer receber? *</label>
+          <div class="segmented">
+            <label class="segmented__option">
+              <input type="radio" name="deliveryType" value="entrega" checked />
+              <span>🛵 Entrega</span>
+            </label>
+            <label class="segmented__option">
+              <input type="radio" name="deliveryType" value="retirada" />
+              <span>🏪 Retirada</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="address-group" class="form-group">
+          <label for="customer-address">Endereço completo *</label>
+          <input
+            id="customer-address"
+            type="text"
+            placeholder="Rua, número, bairro e complemento"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="payment-method">Forma de pagamento *</label>
+          <select id="payment-method" required>
+            <option value="Pix">Pix</option>
+            <option value="Cartão na entrega">Cartão na entrega</option>
+            <option value="Dinheiro">Dinheiro</option>
+          </select>
+        </div>
+
+        <div id="change-group" class="form-group hidden">
+          <label for="cash-change">Troco para quanto? (opcional)</label>
+          <input id="cash-change" type="text" placeholder="Ex.: R$ 50,00" />
+        </div>
+
+        <div class="form-group">
+          <label for="order-notes">Observações (opcional)</label>
+          <textarea id="order-notes" rows="2" placeholder="Ex.: Sem cebola, ponto da carne..."></textarea>
+        </div>
+
+        <div class="summary">
+          <div class="summary__row">
+            <span>Subtotal</span>
+            <span id="summary-subtotal">R$ 0,00</span>
+          </div>
+          <div class="summary__row" id="summary-fee-row">
+            <span>Taxa de entrega</span>
+            <span id="summary-fee">R$ 0,00</span>
+          </div>
+          <div class="summary__row summary__row--total">
+            <strong>Total</strong>
+            <strong id="summary-total">R$ 0,00</strong>
+          </div>
+        </div>
+
+        <p id="min-order-warning" class="warning hidden"></p>
+
+        <button id="submit-order-btn" class="submit-btn" type="submit">
+          Enviar pedido no WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
