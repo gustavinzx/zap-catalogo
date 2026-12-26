@@ -3,7 +3,7 @@
 # ⚡ Zap Catálogo
 
 **Sistema de Cardápio Digital e Agendamento Online com envio automático para o WhatsApp.**  
-Zero comissão por pedido • Hospedagem R\$ 0 • 100% configurável via JSON ou Google Sheets
+Zero comissão por pedido • Hospedagem R$ 0 • 100% configurável via JSON ou Google Sheets
 
 [![Demo Cardápio](https://img.shields.io/badge/Demo-Card%C3%A1pio%20Digital-e11d48?style=for-the-badge)](https://gustavinzx.github.io/zap-catalogo/)
 [![Demo Agendamento](https://img.shields.io/badge/Demo-Agendamento%20Online-d97706?style=for-the-badge)](https://gustavinzx.github.io/zap-catalogo/demo-agendamento/)
@@ -95,8 +95,8 @@ Para que o cliente gerencie os itens sem precisar editar código:
 
 ---
 
-## 💬 Roteiro de Abordagem (Prospecção R\$ 0)
+## 💬 Roteiro de Abordagem (Prospecção R$ 0)
 
 > "Oi [Nome]! Tudo bem? Vi o perfil de vocês e montei um modelo de cardápio digital **sem taxa por pedido** que já manda o pedido organizado direto pro WhatsApp de vocês. Posso te mandar o link pra você testar no celular?"
 
-- **Sugestão inicial:** **R\$ 150 a R\$ 250** pela configuração e publicação (ou **R\$ 49/mês** para manutenção e atualizações).
+- **Sugestão inicial:** **R$ 150 a R$ 250** pela configuração e publicação (ou **R$ 49/mês** para manutenção e atualizações).
